@@ -8,14 +8,63 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="/geotecnia/css/style.css">
+  <style>
+    /* Estilo adicional para el fondo del logo en la sección de historia */
+    .page-content {
+      position: relative;
+      overflow: hidden;
+    }
+    .page-content::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      background-image: url('/geotecnia/img/logo.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.08; /* Ajusta la opacidad para que no opaque el texto */
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page-content .container {
+      position: relative;
+      z-index: 1;
+    }
+    /* Asegura que el contenido de la tarjeta sea legible */
+    .content-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      position: relative;
+      z-index: 1;
+    }
+    /* Ajuste para el carrusel en móviles */
+    @media (max-width: 768px) {
+      .page-content::before {
+        width: 80%;
+        height: 80%;
+        opacity: 0.05;
+      }
+    }
+  </style>
 </head>
 <body>
 
+<!-- Preloader -->
 <div id="preloader">
   <div class="loader"><img src="/geotecnia/img/logo.png" alt="ZEMCO"><div class="loader-text">ZEMCO</div></div>
 </div>
+
+<!-- Mouse follower -->
 <div id="mouseFollower"></div>
 
+<!-- Topbar -->
 <div class="topbar">
   <div class="container">
     <a href="tel:+51963665214"><i class="fas fa-phone-alt"></i> +51 963 665 214</a>
@@ -24,10 +73,44 @@
   </div>
 </div>
 
+<!-- Header -->
 <div id="header-placeholder"></div>
 
 <main>
-  <section class="page-header"><div class="container"><h1>Nuestra Historia</h1></div></section>
+  <!-- Encabezado de página -->
+  <section class="page-header" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/geotecnia/img/headers/historia-bg.png'); background-size: cover; background-position: center;">
+    <div class="container">
+      <h1>Nuestra Historia</h1>
+      <p>Conoce nuestra trayectoria en geotecnia desde 2018</p>
+    </div>
+  </section>
+
+  <!-- Carrusel de historia  -->
+  <section class="historia-slider">
+    <div class="container">
+      <div class="slider-wrapper">
+        <div class="slider-track" id="historiaSlider">
+          <div class="slide">
+            <img src="/geotecnia/img/historia-1.jpeg" alt="Historia ZEMCO 1">
+          </div>
+          <div class="slide">
+            <img src="/geotecnia/img/historia-2.jpeg" alt="Historia ZEMCO 2">
+          </div>
+          <div class="slide">
+            <img src="/geotecnia/img/historia-3.jpeg" alt="Historia ZEMCO 3">
+          </div>
+          <div class="slide">
+            <img src="/geotecnia/img/historia-4.jpeg" alt="Historia ZEMCO 3">
+          </div>
+        </div>
+        <button class="slider-btn prev" id="prevBtn">❮</button>
+        <button class="slider-btn next" id="nextBtn">❯</button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- Contenido de historia con fondo de logo -->
   <section class="page-content">
     <div class="container">
       <div class="content-card">
@@ -43,10 +126,13 @@
   </section>
 </main>
 
+<!-- Footer -->
 <div id="footer-placeholder"></div>
 
+<!-- WhatsApp float -->
 <a href="https://wa.me/51963665214" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
 
+<!-- Scripts -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="/geotecnia/js/preloader.js"></script>
 <script src="/geotecnia/js/mouse-follower.js"></script>
@@ -60,5 +146,66 @@
     .then(data => document.getElementById('footer-placeholder').innerHTML = data);
 </script>
 <script src="/geotecnia/js/menu.js"></script>
+
+<!-- Script para el carrusel de historia -->
+<script>
+  (function() {
+    const track = document.getElementById('historiaSlider');
+    if (!track) return;
+    const slides = track.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentIndex = 0;
+    let interval;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+      currentIndex = index;
+      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function nextSlide() {
+      goToSlide((currentIndex + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      goToSlide((currentIndex - 1 + slides.length) % slides.length);
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', function() {
+      clearInterval(interval);
+      prevSlide();
+      startAutoPlay();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', function() {
+      clearInterval(interval);
+      nextSlide();
+      startAutoPlay();
+    });
+
+    function startAutoPlay() {
+      interval = setInterval(nextSlide, 4000);
+    }
+
+    startAutoPlay();
+
+    const wrapper = document.querySelector('.slider-wrapper');
+    wrapper.addEventListener('mouseenter', function() { clearInterval(interval); });
+    wrapper.addEventListener('mouseleave', startAutoPlay);
+  })();
+</script>
+
 </body>
 </html>

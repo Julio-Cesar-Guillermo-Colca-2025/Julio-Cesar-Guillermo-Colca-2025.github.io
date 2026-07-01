@@ -27,12 +27,26 @@
 <div id="header-placeholder"></div>
 
 <main>
-  <section class="page-header"><div class="container"><h1>Laboratorio de Rocas</h1><p>Ensayos para determinar propiedades físicas y mecánicas</p></div></section>
+  <!-- Banner con overlay claro -->
+  <section class="page-header" style="background-image: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('/geotecnia/img/headers/rocas-bg.png'); background-size: cover; background-position: center;">
+    <div class="container">
+      <h1>Laboratorio de Rocas</h1>
+      <p>Propiedades físicas y mecánicas de las rocas</p>
+    </div>
+  </section>
+
+  <!-- Tabla de ensayos -->
   <section class="page-content">
     <div class="container">
       <div class="ensayos-table">
         <table>
-          <thead><tr><th>Código</th><th>Descripción</th><th>Norma</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Norma</th>
+            </tr>
+          </thead>
           <tbody>
             <tr><td>LR-01</td><td>Carga puntual (10 especímenes por muestra)</td><td>ASTM D5731</td></tr>
             <tr><td>LR-02</td><td>Compresión simple en rocas</td><td>ASTM D7012</td></tr>
@@ -45,6 +59,19 @@
             <tr><td>LR-09</td><td>Compresión Triaxial en rocas (incluye ángulo de fricción, cohesión)</td><td>ASTM D6473</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Tarjeta de cotización -->
+      <div class="contact-laboratorio">
+        <p>
+          <i class="fas fa-envelope" style="margin-right: 10px;"></i>
+          <strong>laboratorio@zemcoingenieros.com</strong>
+          <span style="margin: 0 15px;">|</span>
+          <i class="fab fa-whatsapp" style="margin-right: 10px;"></i>
+          <a href="https://wa.me/51963665214" target="_blank" style="background: #25D366; padding: 8px 20px; border-radius: 50px; color: white; font-weight: 700; text-decoration: none; display: inline-block;">
+            +51 963 665 214
+          </a>
+        </p>
       </div>
     </div>
   </section>
@@ -59,8 +86,8 @@
 <script src="/geotecnia/js/mouse-follower.js"></script>
 <script>
   AOS.init({ duration: 800, once: true });
-  fetch('/geotecnia/header.html').then(r=>r.text()).then(d=>document.getElementById('header-placeholder').innerHTML=d);
-  fetch('/geotecnia/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer-placeholder').innerHTML=d);
+  fetch('/geotecnia/header.html').then(r => r.text()).then(d => document.getElementById('header-placeholder').innerHTML = d);
+  fetch('/geotecnia/footer.html').then(r => r.text()).then(d => document.getElementById('footer-placeholder').innerHTML = d);
 </script>
 <script src="/geotecnia/js/menu.js"></script>
 </body>

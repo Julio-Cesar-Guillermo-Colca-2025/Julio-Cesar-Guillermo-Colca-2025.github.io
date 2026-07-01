@@ -27,14 +27,26 @@
 <div id="header-placeholder"></div>
 
 <main>
-  <section class="page-header">
-    <div class="container"><h1>Laboratorio de Suelos</h1><p>Ensayos de caracterización física y mecánica</p></div>
+  <!-- Banner -->
+  <section class="page-header" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/geotecnia/img/headers/suelos-bg.png'); background-size: cover; background-position: center;">
+    <div class="container">
+      <h1>Laboratorio de Suelos</h1>
+      <p>Ensayos de caracterización física y mecánica</p>
+    </div>
   </section>
+
+  <!-- Tabla de ensayos -->
   <section class="page-content">
     <div class="container">
       <div class="ensayos-table">
         <table>
-          <thead><tr><th>Código</th><th>Descripción</th><th>Norma</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Norma</th>
+            </tr>
+          </thead>
           <tbody>
             <tr><td>LS-01</td><td>Análisis granulométrico a gran escala – Rip Rap</td><td>ASTM D5519</td></tr>
             <tr><td>LS-02</td><td>Análisis granulométrico por sedimentación (Hidrómetro)</td><td>ASTM D7928</td></tr>
@@ -73,8 +85,18 @@
           </tbody>
         </table>
       </div>
-      <div class="contact-laboratorio" style="margin-top: 30px; text-align: center;">
-        <p>Para cotizaciones: <strong>laboratorio@zemcoingenieros.com</strong> | WhatsApp: <a href="https://wa.me/51963665214">+51 963 665 214</a></p>
+
+      <!-- Tarjeta de cotización mejorada -->
+      <div class="contact-laboratorio">
+        <p>
+          <i class="fas fa-envelope" style="margin-right: 20px;"></i>
+          <strong>laboratorio@zemcoingenieros.com</strong>
+          <span style="margin: 0 25px;">|</span>
+          <i class="fab fa-whatsapp" style="margin-right: 15px;"></i>
+          <a href="https://wa.me/51963665214" target="_blank" style="background: #25D366; padding: 15px 29px; border-radius: 70px; color: white; font-weight: 700; text-decoration: none; display: inline-block;">
+            +51 963 665 214
+          </a>
+        </p>
       </div>
     </div>
   </section>
@@ -89,8 +111,8 @@
 <script src="/geotecnia/js/mouse-follower.js"></script>
 <script>
   AOS.init({ duration: 800, once: true });
-  fetch('/geotecnia/header.html').then(r=>r.text()).then(d=>document.getElementById('header-placeholder').innerHTML=d);
-  fetch('/geotecnia/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer-placeholder').innerHTML=d);
+  fetch('/geotecnia/header.html').then(r => r.text()).then(d => document.getElementById('header-placeholder').innerHTML = d);
+  fetch('/geotecnia/footer.html').then(r => r.text()).then(d => document.getElementById('footer-placeholder').innerHTML = d);
 </script>
 <script src="/geotecnia/js/menu.js"></script>
 </body>
