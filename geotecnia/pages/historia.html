@@ -8,57 +8,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="/geotecnia/css/style.css">
-  <style>
-    /* Estilo adicional para el fondo del logo en la sección de historia */
-    .page-content {
-      position: relative;
-      overflow: hidden;
-    }
-    .page-content::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 60%;
-      height: 60%;
-      background-image: url('/geotecnia/img/logo.png');
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
-      opacity: 0.08; /* Ajusta la opacidad para que no opaque el texto */
-      pointer-events: none;
-      z-index: 0;
-    }
-    .page-content .container {
-      position: relative;
-      z-index: 1;
-    }
-    /* Asegura que el contenido de la tarjeta sea legible */
-    .content-card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(2px);
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-      position: relative;
-      z-index: 1;
-    }
-    /* Ajuste para el carrusel en móviles */
-    @media (max-width: 768px) {
-      .page-content::before {
-        width: 80%;
-        height: 80%;
-        opacity: 0.05;
-      }
-    }
-  </style>
 </head>
 <body>
 
 <!-- Preloader -->
 <div id="preloader">
-  <div class="loader"><img src="/geotecnia/img/logo.png" alt="ZEMCO"><div class="loader-text">ZEMCO</div></div>
+  <div class="loader">
+    <img src="/geotecnia/img/logo-simbolo.png" alt="ZEMCO">
+    <div class="loader-text">ZEMCO</div>
+  </div>
 </div>
 
 <!-- Mouse follower -->
@@ -85,7 +43,7 @@
     </div>
   </section>
 
-  <!-- Carrusel de historia  -->
+  <!-- Carrusel de historia -->
   <section class="historia-slider">
     <div class="container">
       <div class="slider-wrapper">
@@ -100,7 +58,7 @@
             <img src="/geotecnia/img/historia-3.jpeg" alt="Historia ZEMCO 3">
           </div>
           <div class="slide">
-            <img src="/geotecnia/img/historia-4.jpeg" alt="Historia ZEMCO 3">
+            <img src="/geotecnia/img/historia-4.jpeg" alt="Historia ZEMCO 4">
           </div>
         </div>
         <button class="slider-btn prev" id="prevBtn">❮</button>
@@ -111,7 +69,7 @@
   </section>
 
   <!-- Contenido de historia con fondo de logo -->
-  <section class="page-content">
+  <section class="historia-section">
     <div class="container">
       <div class="content-card">
         <p><strong>ZEMCO INGENIEROS S.A.C.</strong> inicia sus actividades en febrero de 2018 bajo el nombre comercial de Ingeniería Geotécnica y Control de Calidad S.A.C. como Laboratorio de Ensayos de Materiales, extendiendo sus servicios a Estudios Geotécnicos, Geofísica y Topografía.</p>
