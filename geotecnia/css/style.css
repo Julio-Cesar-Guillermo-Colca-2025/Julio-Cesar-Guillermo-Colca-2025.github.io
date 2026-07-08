@@ -1498,3 +1498,104 @@ p, .hero-content p, .service-card p, .page-content p {
   opacity: 0.6;
   filter: grayscale(0);
 }
+/* ===== GALERÍA ===== */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+.galeria-item {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+.galeria-item:hover {
+  transform: translateY(-8px);
+}
+.galeria-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.galeria-info {
+  padding: 18px 20px;
+  background: white;
+}
+.galeria-info h4 {
+  font-size: 1.2rem;
+  color: #1E3A8A;
+  margin-bottom: 4px;
+}
+.galeria-info p {
+  font-size: 0.9rem;
+  color: #4A627A;
+}
+.seccion-politicas {
+  position: relative;  /* Necesario para que el pseudo-elemento se posicione */
+  background: #f8faff; /* Color de fondo de respaldo */
+  overflow: hidden;    /* Evita que el logo se salga */
+}
+/* Pseudo-elemento para el logo de fondo */
+.seccion-politicas::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;        /* Ajusta el tamaño del logo */
+  height: 400px;
+  background: url('/geotecnia/img/logo-simbolo.png') no-repeat center/contain;
+  opacity: 0.08;       /* Muy sutil para no tapar el texto */
+  pointer-events: none; /* Para que no interfiera con clics */
+  z-index: 0;
+}
+
+/* El contenido debe estar por encima del pseudo-elemento */
+.seccion-politicas .container {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.85); /* Fondo blanco semitransparente para legibilidad */
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(2px); /* Efecto de desenfoque suave */
+}
+.laboratorios-destacados {
+  background: #f8faff;
+  padding: 60px 0;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+.lab-item {
+  background: white;
+  padding: 25px 15px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+.lab-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+.lab-item i {
+  font-size: 2.8rem;
+  color: #2A6DFF;
+  margin-bottom: 15px;
+}
+.lab-item h4 {
+  font-size: 1.3rem;
+  color: #1E3A8A;
+  margin-bottom: 8px;
+}
+.lab-item p {
+  font-size: 0.95rem;
+  color: #4A627A;
+}
