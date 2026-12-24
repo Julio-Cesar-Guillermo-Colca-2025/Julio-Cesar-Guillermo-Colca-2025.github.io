@@ -1,33 +1,207 @@
+<!-- FOOTER MODERNO UNIFICADO -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
+      <!-- Columna 1: Logo + Info -->
       <div>
-        <img src="/geotecnia/img/logo-PIE.png" alt="Zemco" style="height: 60px; filter: brightness(0) invert(1);">
-        <p>Contáctanos para recibir una cotización sobre nuestros servicios especializados.</p>
-        <a href="/geotecnia/pages/contacto.html" class="btn btn-primary" style="margin-top: 15px;">Cotizar servicios</a>
+        <img src="/geotecnia/img/logo-PIE.png" alt="ZEMCO" class="footer-logo">
+        <p>ZEMCO Ingenieros S.A.C.<br>
+           Laboratorio de Ensayos y Control de Calidad Geotécnico.</p>
+        <a href="/geotecnia/pages/contacto.html" class="btn btn-primary" style="margin-top: 15px;">Solicitar Cotización</a>
       </div>
+
+      <!-- Columna 2: Servicios -->
       <div>
-        <h4>SERVICIOS</h4>
+        <h4>Servicios</h4>
         <ul>
-          <li><a href="/geotecnia/pages/laboratorio/suelos.html">Laboratorio de Ensayos</a></li>
-          <li><a href="/geotecnia/pages/control-calidad.html">Control de Calidad</a></li>
-          <li><a href="#">Evaluación estructural</a></li>
+          <li><a href="/geotecnia/pages/laboratorio/suelos.html">Laboratorio de Suelos</a></li>
+          <li><a href="/geotecnia/pages/laboratorio/concreto.html">Laboratorio de Concreto</a></li>
+          <li><a href="/geotecnia/pages/control-calidad.html">Control de Calidad en Obra</a></li>
+          <li><a href="/geotecnia/pages/laboratorio/rocas.html">Ensayos en Rocas</a></li>
         </ul>
       </div>
+
+      <!-- Columna 3: Empresa -->
       <div>
-        <h4>CORPORATIVO</h4>
+        <h4>Empresa</h4>
         <ul>
-          <li><a href="/geotecnia/pages/certificaciones.html">Certificación ISO 9001</a></li>
-          <li><a href="/geotecnia/pages/mision-vision.html">Misión, Visión y Valores</a></li>
-          <li><a href="/geotecnia/pages/politicas-gestion.html">Políticas de Gestión</a></li>
+          <li><a href="/geotecnia/pages/historia.html">Historia</a></li>
+          <li><a href="/geotecnia/pages/certificaciones.html">Certificaciones</a></li>
+          <li><a href="/geotecnia/pages/mision-vision.html">Misión y Visión</a></li>
+          <li><a href="/geotecnia/pages/staff.html">Nuestro Equipo</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Contacto (Limpio, sin tarjeta blanca) -->
+      <div>
+        <h4>Contacto</h4>
+        <ul class="footer-contact-list">
+          <li><i class="fas fa-phone-alt"></i> +51 963 665 214</li>
+          <li><i class="fas fa-envelope"></i> jcespinoza@zemcoingenieros.com</li>
+          <li><i class="fas fa-map-marker-alt"></i> Calle Tarma N° 215, Paragsha - Pasco</li>
         </ul>
       </div>
     </div>
+
+    <!-- Texto deslizante -->
     <div class="sliding-text">
-      <p> - ENSAYOS EN SUELOS - ENSAYOS EN ROCAS - ENSAYOS EN MEZCLAS ASFÁLTICAS - ENSAYOS EN CONCRETO - ENSAYOS EN MADERA - ENSAYOS EN ALBAÑILERÍA - ENSAYOS EN CEMENTOS - LABORATORIO DE ENSAYOS - CONTROL DE CALIDAD &nbsp;&nbsp; - ENSAYOS EN SUELOS - ENSAYOS EN ROCAS - ENSAYOS EN MEZCLAS ASFÁLTICAS - ENSAYOS EN CONCRETO - ENSAYOS EN MADERA - ENSAYOS EN ALBAÑILERÍA - ENSAYOS EN CEMENTOS - LABORATORIO DE ENSAYOS - CONTROL DE CALIDAD </p>
+      <p>ENSAYOS EN SUELOS • ROCAS • CONCRETO • ASFALTO • AGREGADOS • QUÍMICOS • CONTROL DE CALIDAD • LABORATORIO ACREDITADO</p>
     </div>
+
     <div class="footer-bottom">
-      <p>Zemco 2026 © todos los derechos reservados</p>
+      <p>&copy; 2026 Zemco Ingenieros S.A.C. • Todos los derechos reservados</p>
     </div>
   </div>
-</footer>
+
+<!-- ==========================================
+     AVISO DE COOKIES (ESTILO ZEMCO 2026)
+     ========================================== -->
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(42, 109, 255, 0.2);
+    border-radius: 16px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  
+  .cookie-banner.show {
+    opacity: 1;
+    visibility: visible;
+    bottom: 30px;
+  }
+
+  .cookie-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #E0E4F0;
+  }
+
+  .cookie-content i {
+    font-size: 2rem;
+    color: #2A6DFF;
+  }
+
+  .cookie-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .cookie-buttons {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-cookie-accept {
+    background: #2A6DFF;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-cookie-accept:hover {
+    background: #1E3A8A;
+  }
+
+  .btn-cookie-info {
+    background: transparent;
+    color: #B0C4DE;
+    border: 1px solid #4A627A;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+  }
+
+  .btn-cookie-info:hover {
+    border-color: #B0C4DE;
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    .cookie-banner {
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      bottom: -200px;
+    }
+    .cookie-banner.show {
+      bottom: 15px;
+    }
+    .cookie-content {
+      flex-direction: column;
+    }
+    .cookie-buttons {
+      width: 100%;
+      flex-direction: column;
+    }
+    .btn-cookie-accept, .btn-cookie-info {
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+    }
+  }
+</style>
+
+<div id="zemco-cookie-banner" class="cookie-banner">
+  <div class="cookie-content">
+    <i class="fas fa-shield-alt"></i>
+    <p>Utilizamos cookies propias y de terceros para optimizar su experiencia, garantizar la seguridad de la navegación y realizar análisis estadísticos. Al continuar navegando, acepta su uso.</p>
+  </div>
+  <div class="cookie-buttons">
+    <button id="btn-accept-cookies" class="btn-cookie-accept">Aceptar todas</button>
+    <a href="/geotecnia/pages/politicas-gestion.html" class="btn-cookie-info">Ver Políticas</a>
+  </div>
+</div>
+
+<script>
+  // El script se ejecuta cuando el footer se carga en la pantalla
+  setTimeout(function() {
+    const cookieBanner = document.getElementById("zemco-cookie-banner");
+    const acceptBtn = document.getElementById("btn-accept-cookies");
+
+    // Si no existe la cookie guardada en el navegador, mostramos el banner
+    if (!localStorage.getItem("zemco_cookies_accepted")) {
+      setTimeout(() => {
+        cookieBanner.classList.add("show");
+      }, 800); // Aparece suavemente 0.8 segundos después de cargar la web
+    }
+
+    // Al darle clic al botón "Aceptar todas"
+    acceptBtn.addEventListener("click", function() {
+      localStorage.setItem("zemco_cookies_accepted", "true"); // Lo guarda en la memoria
+      cookieBanner.classList.remove("show"); // Lo oculta
+    });
+  }, 500); // Pequeño delay para asegurar que el DOM cargó al hacer fetch
+</script>
+<!-- ==========================================
+     FIN AVISO DE COOKIES
+     ========================================== -->
+     </footer>

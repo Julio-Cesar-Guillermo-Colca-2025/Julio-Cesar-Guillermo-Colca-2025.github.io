@@ -1,14 +1,19 @@
 // menu.js
 document.addEventListener('DOMContentLoaded', () => {
-  // Menú móvil
   const toggle = document.getElementById('mobileToggle');
-  const navMenu = document.getElementById('navMenu');
-  if(toggle) {
-    toggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+  const menu = document.getElementById('navMenu');
+  
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('active');
+      });
+    });
   }
-  document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => navMenu.classList.remove('active'));
-  });
 
   // Resaltar página activa en el menú
   const currentPath = window.location.pathname;

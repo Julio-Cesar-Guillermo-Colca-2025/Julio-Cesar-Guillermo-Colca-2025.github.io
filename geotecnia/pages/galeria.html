@@ -3,141 +3,325 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZEMCO | Galería de Equipos</title>
+  <title>ZEMCO | Parque Tecnológico</title>
+  
+  <!-- Fuentes e Iconos -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS de ZEMCO -->
   <link rel="stylesheet" href="/geotecnia/css/style.css">
+  
+  <!-- CSS del Carrusel Moderno (Swiper 2026) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  
+  <style>
+    /* Estilos exclusivos para el Parque Tecnológico */
+    .tech-park-container {
+      width: 100%;
+      padding: 40px 0 80px;
+      overflow: hidden;
+    }
+    
+    .swiper-slide {
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(10, 22, 40, 0.05);
+      border: 1px solid rgba(42, 109, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      transition: all 0.4s ease;
+      opacity: 0.6; /* Diapositivas laterales atenuadas */
+      transform: scale(0.9);
+    }
+    
+    /* Efecto de resalte para la máquina central */
+    .swiper-slide-active {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 20px 50px rgba(42, 109, 255, 0.15);
+      border-color: #2A6DFF;
+    }
+
+    .machine-img-box {
+      width: 100%;
+      height: 300px;
+      background-color: #fcfdff;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .machine-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 2;
+    }
+
+    .swiper-slide-active:hover .machine-img-box img {
+      transform: scale(1.1);
+    }
+
+    .machine-info {
+      padding: 30px 25px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+      flex-grow: 1;
+      text-align: center;
+      border-top: 1px solid #f0f4f8;
+    }
+
+    .machine-info h4 {
+      color: #1E3A8A;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .machine-info p {
+      color: #4A627A;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Controles del Carrusel */
+    .swiper-pagination-bullet {
+      background: #b0c4de;
+      opacity: 0.5;
+      width: 10px;
+      height: 10px;
+      transition: all 0.3s;
+    }
+    .swiper-pagination-bullet-active {
+      background: #2A6DFF;
+      opacity: 1;
+      width: 25px;
+      border-radius: 5px;
+    }
+    .swiper-button-next, .swiper-button-prev {
+      color: #2A6DFF;
+      background: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .swiper-button-next:after, .swiper-button-prev:after {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
 
   <!-- Preloader -->
   <div id="preloader">
-    <div class="loader"><img src="/geotecnia/img/logo-simbolo.png" alt="ZEMCO"><div class="loader-text">ZEMCO</div></div>
-  </div>
-
-  <!-- Mouse Follower -->
-  <div id="mouseFollower"></div>
-
-  <!-- Topbar -->
-  <div class="topbar">
-    <div class="container">
-      <a href="tel:+51963665214"><i class="fas fa-phone-alt"></i> +51 963 665 214</a>
-      <a href="mailto:jcespinoza@zemcoingenieros.com"><i class="fas fa-envelope"></i> jcespinoza@zemcoingenieros.com</a>
-      <span><i class="fas fa-map-marker-alt"></i> Calle Tarma N° 215, Paragsha - Simón Bolívar - Pasco</span>
+    <div class="loader">
+      <img src="/geotecnia/img/logo-simbolo.png" alt="ZEMCO">
     </div>
   </div>
 
-  <!-- Header -->
+  <div id="mouseFollower"></div>
   <div id="header-placeholder"></div>
 
   <main>
     <!-- Banner de la página -->
-    <section class="page-header" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/geotecnia/img/headers/galeria-bg.jpg'); background-size: cover; background-position: center;">
+    <section class="page-header" style="background-image: linear-gradient(rgba(10, 22, 40, 0.7), rgba(10, 22, 40, 0.7)), url('/geotecnia/img/headers/galeria-bg.png'); background-size: cover; background-position: center;">
       <div class="container">
-        <h1>Galería de Equipos</h1>
-        <p>Conoce la tecnología que utilizamos en nuestros laboratorios</p>
+        <h1>Parque Tecnológico</h1>
+        <p>Equipamiento de última generación certificado bajo estándares internacionales</p>
       </div>
     </section>
 
-    <!-- Galería de imágenes -->
-    <section class="page-content">
-      <div class="container">
-        <div class="galeria-grid">
-          <!-- Repite este bloque por cada imagen que quieras mostrar -->
-          <div class="galeria-item" data-aos="zoom-in">
-            <img src="/geotecnia/img/equipos/equipo1.jpg" alt="Equipo 1">
-            <div class="galeria-info">
-              <h4>Máquina de Compresión</h4>
-              <p>Modelo Forney 400-Series</p>
-            </div>
-          </div>
-          <div class="galeria-item" data-aos="zoom-in" data-aos-delay="100">
-            <img src="/geotecnia/img/equipos/equipo2.jpg" alt="Equipo 2">
-            <div class="galeria-info">
-              <h4>Marco de Carga Triaxial</h4>
-              <p>Para ensayos de suelos</p>
-            </div>
-          </div>
-          <div class="galeria-item" data-aos="zoom-in" data-aos-delay="200">
-            <img src="/geotecnia/img/equipos/equipo3.jpg" alt="Equipo 3">
-            <div class="galeria-info">
-              <h4>Equipo de Corte Directo</h4>
-              <p>Ensayo de resistencia al corte</p>
-            </div>
-          </div>
-          <!-- Agrega más items según tus imágenes -->
+    <!-- Carrusel de Equipos Moderno -->
+    <section class="page-content brand-watermark">
+      <div class="container" style="max-width: 1400px;">
+        
+        <div style="text-align: center; margin-bottom: 50px;">
+          <h2 class="section-title">Nuestra <span style="color:#2A6DFF;">Maquinaria</span></h2>
+          <p class="section-sub">Sistemas automatizados de alta precisión para ensayos de resistencia y mecánica de materiales</p>
         </div>
+
+        <!-- Contenedor Swiper -->
+        <div class="swiper tech-park-container">
+          <div class="swiper-wrapper">
+            
+            <!-- Equipo 1 -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <img src="/geotecnia/img/maquinas/1.png" alt="Forney 300">
+              </div>
+              <div class="machine-info">
+                <h4>Forney 300</h4>
+                <p>Máquina automática de compresión y ensayos de alta capacidad para concreto y estructuras.</p>
+              </div>
+            </div>
+
+            <!-- Equipo 2 -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <img src="/geotecnia/img/maquinas/2.png" alt="Forney 325">
+              </div>
+              <div class="machine-info">
+                <h4>Forney 325</h4>
+                <p>Sistema avanzado de compresión con consola digital para control estricto de velocidad de carga.</p>
+              </div>
+            </div>
+
+            <!-- Equipo 3 -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <img src="/geotecnia/img/maquinas/3.png" alt="Forney 400">
+              </div>
+              <div class="machine-info">
+                <h4>Forney 400 Series</h4>
+                <p>Máquina universal para pruebas mecánicas en cilindros y testigos de concreto con interfaz táctil.</p>
+              </div>
+            </div>
+
+            <!-- Equipo 4 -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <img src="/geotecnia/img/maquinas/4.png" alt="Forney 450">
+              </div>
+              <div class="machine-info">
+                <h4>Forney 450</h4>
+                <p>Bastidor robusto de ensayos con protección perimetral y sistema hidráulico automatizado.</p>
+              </div>
+            </div>
+
+            <!-- Equipo 5 -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <img src="/geotecnia/img/maquinas/5.png" alt="Forney 500">
+              </div>
+              <div class="machine-info">
+                <h4>Forney 500</h4>
+                <p>Plataforma de pruebas de materiales de alta resistencia con adquisición de datos en tiempo real.</p>
+              </div>
+            </div>
+
+            <!-- Equipo 6 -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <img src="/geotecnia/img/maquinas/6.png" alt="Forney 900">
+              </div>
+              <div class="machine-info">
+                <h4>Forney 900</h4>
+                <p>Sistema universal de gran formato diseñado para pruebas estructurales complejas y vigas.</p>
+              </div>
+            </div>
+
+          </div>
+          
+          <!-- Controles de navegación -->
+          <div class="swiper-pagination" style="bottom: 0px; position: relative; margin-top: 40px;"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+<!-- Equipo 7: Marco de Carga -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <!-- Cambia el nombre de la imagen cuando la tengas -->
+                <img src="/geotecnia/img/maquinas/marco-carga.png" alt="Marco de carga Triaxial y CBR">
+              </div>
+              <div class="machine-info">
+                <h4>Marco de Carga</h4>
+                <p>Equipamiento para pruebas Triaxiales, pruebas de suelo cemento y ensayos CBR.</p>
+              </div>
+            </div>
+
+            <!-- Equipo 8: Corte Directo Humboldt -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <!-- Cambia el nombre de la imagen cuando la tengas -->
+                <img src="/geotecnia/img/maquinas/corte-directo-humboldt.png" alt="Corte directo residual Humboldt">
+              </div>
+              <div class="machine-info">
+                <h4>Corte Directo HUMBOLDT</h4>
+                <p>Sistema avanzado para ensayos de corte directo residual en mecánica de suelos.</p>
+              </div>
+            </div>
+
+            <!-- Equipo 9: Carga Puntual Controls -->
+            <div class="swiper-slide">
+              <div class="machine-img-box">
+                <!-- Cambia el nombre de la imagen cuando la tengas -->
+                <img src="/geotecnia/img/maquinas/carga-puntual-controls.png" alt="Carga Puntual Controls">
+              </div>
+              <div class="machine-info">
+                <h4>Carga Puntual CONTROLS</h4>
+                <p>Equipo neumático de precisión para ensayos de carga puntual en mecánica de rocas.</p>
+              </div>
+            </div>
       </div>
     </section>
-    <!-- ===== GALERÍA DE EQUIPOS ===== -->
-<section class="galeria-equipos" data-aos="fade-up">
-  <div class="container">
-    <h2 class="section-title">Nuestros <span style="color:#2A6DFF;">Equipos de Ensayo</span></h2>
-    <p class="section-sub">Equipos de última generación para ensayos de materiales</p>
-    <div class="galeria-grid">
-      <!-- Cada item es una máquina -->
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney300.jpg" alt="Forney 300">
-        <div class="galeria-info"><h4>Forney 300</h4><p>Máquina de compresión</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney325.jpg" alt="Forney 325">
-        <div class="galeria-info"><h4>Forney 325</h4><p>Máquina de compresión</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney400.jpg" alt="Forney 400">
-        <div class="galeria-info"><h4>Forney 400</h4><p>Máquina de compresión</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney450.jpg" alt="Forney 450">
-        <div class="galeria-info"><h4>Forney 450</h4><p>Máquina de compresión</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney500.jpg" alt="Forney 500">
-        <div class="galeria-info"><h4>Forney 500</h4><p>Máquina de compresión</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney900.jpg" alt="Forney 900">
-        <div class="galeria-info"><h4>Forney 900</h4><p>Máquina universal</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney920.jpg" alt="Forney 920">
-        <div class="galeria-info"><h4>Forney 920</h4><p>Máquina universal</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/Forney-950.jpg" alt="Forney 950">
-        <div class="galeria-info"><h4>Forney 950</h4><p>Máquina universal</p></div>
-      </div>
-      <div class="galeria-item">
-        <img src="/geotecnia/img/maquinas/LT-920.png" alt="LT 920 VFD">
-        <div class="galeria-info"><h4>LT 920 VFD</h4><p>Consola de control</p></div>
-      </div>
-      <!-- Puedes agregar más (PipeTester, tension, etc.) -->
-    </div>
-  </div>
-</section>
   </main>
 
-  <!-- Footer -->
   <div id="footer-placeholder"></div>
 
-  <!-- WhatsApp Float -->
   <a href="https://wa.me/51963665214" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
 
-  <!-- Scripts -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- SCRIPTS BÁSICOS -->
   <script src="/geotecnia/js/preloader.js"></script>
   <script src="/geotecnia/js/mouse-follower.js"></script>
+  <script src="/geotecnia/js/menu.js"></script>
+  
+  <!-- SCRIPT DEL CARRUSEL MODERNO -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
   <script>
-    AOS.init({ duration: 800, once: true });
+    document.addEventListener("DOMContentLoaded", function() {
+      const swiper = new Swiper('.tech-park-container', {
+        effect: 'coverflow',
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: 1,
+        loop: true,
+        autoplay: {
+          delay: 3500,
+          disableOnInteraction: false,
+        },
+        coverflowEffect: {
+          rotate: 0,
+          stretch: 0,
+          depth: 150,
+          modifier: 2,
+          slideShadows: false,
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+          768: {
+            slidesPerView: 2,
+          },
+          1024: {
+            slidesPerView: 3,
+          }
+        }
+      });
+    });
+  </script>
+
+  <script>
     fetch('/geotecnia/header.html')
       .then(res => res.text())
       .then(data => document.getElementById('header-placeholder').innerHTML = data);
+      
     fetch('/geotecnia/footer.html')
       .then(res => res.text())
       .then(data => document.getElementById('footer-placeholder').innerHTML = data);
   </script>
-  <script src="/geotecnia/js/menu.js"></script>
 </body>
 </html>

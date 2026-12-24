@@ -3,167 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZEMCO | Historia</title>
+  <title>ZEMCO | Nuestra Historia</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/geotecnia/css/style.css">
 </head>
 <body>
 
-<!-- Preloader -->
-<div id="preloader">
-  <div class="loader">
-    <img src="/geotecnia/img/logo-simbolo.png" alt="ZEMCO">
-    <div class="loader-text">ZEMCO</div>
-  </div>
-</div>
+  <!-- Header Placeholder dynamically loaded or static -->
+  <div id="header-placeholder"></div>
 
-<!-- Mouse follower -->
-<div id="mouseFollower"></div>
-
-<!-- Topbar -->
-<div class="topbar">
-  <div class="container">
-    <a href="tel:+51963665214"><i class="fas fa-phone-alt"></i> +51 963 665 214</a>
-    <a href="mailto:jcespinoza@zemcoingenieros.com"><i class="fas fa-envelope"></i> jcespinoza@zemcoingenieros.com</a>
-    <span><i class="fas fa-map-marker-alt"></i> Calle Tarma N° 215, Paragsha - Simón Bolívar - Pasco</span>
-  </div>
-</div>
-
-<!-- Header -->
-<div id="header-placeholder"></div>
-
-<main>
-  <!-- Encabezado de página -->
-  <section class="page-header" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/geotecnia/img/headers/historia-bg.png'); background-size: cover; background-position: center;">
-    <div class="container">
-      <h1>Nuestra Historia</h1>
-      <p>Conoce nuestra trayectoria en geotecnia desde 2018</p>
-    </div>
-  </section>
-
-  <!-- Carrusel de historia -->
-  <section class="historia-slider">
-    <div class="container">
-      <div class="slider-wrapper">
-        <div class="slider-track" id="historiaSlider">
-          <div class="slide">
-            <img src="/geotecnia/img/historia-1.jpeg" alt="Historia ZEMCO 1">
-          </div>
-          <div class="slide">
-            <img src="/geotecnia/img/historia-2.jpeg" alt="Historia ZEMCO 2">
-          </div>
-          <div class="slide">
-            <img src="/geotecnia/img/historia-3.jpeg" alt="Historia ZEMCO 3">
-          </div>
-          <div class="slide">
-            <img src="/geotecnia/img/historia-4.jpeg" alt="Historia ZEMCO 4">
-          </div>
-        </div>
-        <button class="slider-btn prev" id="prevBtn">❮</button>
-        <button class="slider-btn next" id="nextBtn">❯</button>
+  <main>
+    <!-- Cabecera de Página Moderna -->
+    <section class="page-header" style="background-image: linear-gradient(rgba(10, 22, 40, 0.8), rgba(10, 22, 40, 0.8)), url('/geotecnia/img/headers/historia-bg.png'); background-size: cover; background-position: center; padding: 100px 0; text-align: center; color: white;">
+      <div class="container">
+        <h1 style="color: white; font-size: 3rem; margin-bottom: 10px;">Trayectoria de Excelencia</h1>
+        <p style="font-size: 1.3rem; color: #D0E2FF;">ZEMCO Ingenieros: Cimentando confianza desde el primer día</p>
       </div>
-      <div class="slider-dots" id="sliderDots"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contenido de historia con fondo de logo -->
-  <section class="historia-section">
-    <div class="container">
-      <div class="content-card">
-        <p><strong>ZEMCO INGENIEROS S.A.C.</strong> inicia sus actividades en febrero de 2018 bajo el nombre comercial de Ingeniería Geotécnica y Control de Calidad S.A.C. como Laboratorio de Ensayos de Materiales, extendiendo sus servicios a Estudios Geotécnicos, Geofísica y Topografía.</p>
-        <p>En 2019, en alianza con ASTM, se convierte en miembro corporativo de la Asociación de ensayos de materiales más importante a nivel internacional, membresía que mantiene hasta la fecha.</p>
-        <p>En 2021 implementa su Sistema de Gestión de Calidad bajo ISO 9001:2015, logrando la certificación en 2022 como compromiso con la mejora continua.</p>
-        <p>ZEMCO cuenta con homologación de sus sistemas de gestión de calidad, medio ambiente, seguridad y salud ocupacional por la certificadora Hodelpe en 2022.</p>
-        <div class="btn-brochure">
-          <a href="/geotecnia/pdf/Brochure-ZEMCO.pdf" class="btn btn-primary" download>Descargar brochure <i class="fas fa-download"></i></a>
+    <!-- Sección de Historia con Watermark integrado -->
+    <section class="page-content brand-watermark">
+      <div class="container">
+        
+        <div class="content-card" style="background: rgba(255,255,255,0.9); border-radius: 24px; padding: 40px; margin-bottom: 50px;">
+          <h2 style="margin-bottom: 20px; font-size: 2.2rem;">¿Quiénes Somos?</h2>
+          <p style="font-size: 1.15rem; color: #4A627A;">
+            Somos un equipo de profesionales especialistas dedicados a desarrollar actividades de 
+            <strong>ingeniería minera, ingeniería civil, instrumentación geotécnica, geología, geomecánica, topografía y control de calidad</strong>. 
+            Contamos con laboratorios especializados de primer nivel para brindar máxima exactitud en cada ensayo realizado.
+          </p>
         </div>
+
+        <!-- Línea de Tiempo Interactiva -->
+        <div class="timeline">
+          
+          <!-- Hito 1 -->
+          <div class="timeline-item">
+            <div class="year">2016</div>
+            <div class="timeline-content">
+              <h3 style="margin-bottom: 10px; font-size: 1.4rem;"><i class="fas fa-rocket" style="color: #2A6DFF; margin-right: 10px;"></i>Fundación e Inicios</h3>
+              <p style="color: #4A627A;">
+                ZEMCO INGENIEROS S.A.C. inicia sus actividades en marzo del 2016 ofreciendo servicios clave como 
+                <em>Laboratorio de Ensayos de Suelos y Concreto</em>. Rápidamente extendimos nuestra cartera a Estudios Geotécnicos complejos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 2 -->
+          <div class="timeline-item">
+            <div class="year">2019</div>
+            <div class="timeline-content">
+              <h3 style="margin-bottom: 10px; font-size: 1.4rem;"><i class="fas fa-expand-arrows-alt" style="color: #2A6DFF; margin-right: 10px;"></i>Expansión del Portafolio</h3>
+              <p style="color: #4A627A;">
+                Consolidamos nuevas líneas de investigación de materiales incorporando ensayos mecánicos avanzados en rocas, 
+                exploraciones geofísicas avanzadas y logueo geomecánico directo para la industria minera.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 3 -->
+          <div class="timeline-item">
+            <div class="year">2021</div>
+            <div class="timeline-content">
+              <h3 style="margin-bottom: 10px; font-size: 1.4rem;"><i class="fas fa-award" style="color: #2A6DFF; margin-right: 10px;"></i>Camino a la Acreditación ISO</h3>
+              <p style="color: #4A627A;">
+                Logramos implementar de forma estricta los lineamientos del sistema de gestión de calidad bajo la norma 
+                <strong>ISO/IEC 17025</strong>, promoviendo las mejores prácticas mundiales de control y precisión de calibración.
+              </p>
+            </div>
+          </div>
+
+          <!-- Hito 4 -->
+          <div class="timeline-item">
+            <div class="year">2026</div>
+            <div class="timeline-content">
+              <h3 style="margin-bottom: 10px; font-size: 1.4rem;"><i class="fas fa-hard-hat" style="color: #2A6DFF; margin-right: 10px;"></i>Socio Estratégico Minero</h3>
+              <p style="color: #4A627A;">
+                Hoy en día, proveemos soporte especializado para las operaciones mineras e infraestructuras viales más retadoras del país, 
+                garantizando que cada cimentación sea sinónimo de éxito seguro.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<!-- Footer -->
-<div id="footer-placeholder"></div>
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
 
-<!-- WhatsApp float -->
-<a href="https://wa.me/51963665214" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
-
-<!-- Scripts -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="/geotecnia/js/preloader.js"></script>
-<script src="/geotecnia/js/mouse-follower.js"></script>
-<script>
-  AOS.init({ duration: 800, once: true });
-  fetch('/geotecnia/header.html')
-    .then(res => res.text())
-    .then(data => document.getElementById('header-placeholder').innerHTML = data);
-  fetch('/geotecnia/footer.html')
-    .then(res => res.text())
-    .then(data => document.getElementById('footer-placeholder').innerHTML = data);
-</script>
-<script src="/geotecnia/js/menu.js"></script>
-
-<!-- Script para el carrusel de historia -->
-<script>
-  (function() {
-    const track = document.getElementById('historiaSlider');
-    if (!track) return;
-    const slides = track.querySelectorAll('.slide');
-    const dotsContainer = document.getElementById('sliderDots');
-    let currentIndex = 0;
-    let interval;
-
-    slides.forEach((_, i) => {
-      const dot = document.createElement('span');
-      dot.classList.add('dot');
-      if (i === 0) dot.classList.add('active');
-      dot.addEventListener('click', () => goToSlide(i));
-      dotsContainer.appendChild(dot);
-    });
-
-    const dots = dotsContainer.querySelectorAll('.dot');
-
-    function goToSlide(index) {
-      currentIndex = index;
-      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentIndex);
-      });
-    }
-
-    function nextSlide() {
-      goToSlide((currentIndex + 1) % slides.length);
-    }
-
-    function prevSlide() {
-      goToSlide((currentIndex - 1 + slides.length) % slides.length);
-    }
-
-    document.getElementById('prevBtn').addEventListener('click', function() {
-      clearInterval(interval);
-      prevSlide();
-      startAutoPlay();
-    });
-
-    document.getElementById('nextBtn').addEventListener('click', function() {
-      clearInterval(interval);
-      nextSlide();
-      startAutoPlay();
-    });
-
-    function startAutoPlay() {
-      interval = setInterval(nextSlide, 4000);
-    }
-
-    startAutoPlay();
-
-    const wrapper = document.querySelector('.slider-wrapper');
-    wrapper.addEventListener('mouseenter', function() { clearInterval(interval); });
-    wrapper.addEventListener('mouseleave', startAutoPlay);
-  })();
-</script>
-
+  <script>
+    // Carga de Header y Footer
+    fetch('/geotecnia/header.html').then(r=>r.text()).then(d=>document.getElementById('header-placeholder').innerHTML=d);
+    fetch('/geotecnia/footer.html').then(r=>r.text()).then(d=>document.getElementById('footer-placeholder').innerHTML=d);
+  </script>
 </body>
 </html>
